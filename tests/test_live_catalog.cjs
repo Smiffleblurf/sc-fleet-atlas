@@ -20,3 +20,51 @@ const generalist=classify({name:'Cargo Generalist',type:'Multi',foci:[{en_EN:'Ge
 assert.equal(generalist.role,'generalist');assert.deepEqual(Array.from(generalist.secondary),[]);
 assert.deepEqual(cat.rulebook['Hyūn'],cat.codeRules['GAMA_Hyun']);
 console.log('Hyūn and hybrid-role inference pass.');
+
+// Exercise the generated app with a minimal DOM and synthetic public responses.
+async function testRefresh(){
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const nodes=new Map(),cache=new Map();
+ const node=()=>({value:'',textContent:'',append(){},showModal(){this.open=true},
+  addEventListener(name,fn){this[name]=fn}});
+ const get=id=>{if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)};
+ get('data').textContent=html.split('id="data" type="application/json">')[1].split('</script>')[0];
+ get('currentVersion').textContent=html.match(/id="currentVersion">(v[\d.]+)</)[1];
+ get('laneFilter').value='ALL';
+ get('showUnowned').checked=true;
+ const rows=Array.from({length:31},(_,i)=>({name:'Test '+i,focus:'Generalist'}));
+ const prospector={name:'Prospector',focus:'Mining',career:'Repair <example>'};
+ rows.push(prospector,{name:'Galaxy',role:'Medical',career:'Refining'},
+  {name:'Gatac Hyun',foci:['Mining'],vehicle_role:'Salvage'},
+  {name:'New Hybrid',focus:'Generalist',role:'Salvage',career:'Mining'});
+ const sandbox=vm.createContext({document:{documentElement:{},getElementById:get,createElement:node,querySelectorAll:()=>[]},
+  localStorage:{getItem:k=>cache.get(k),setItem:(k,v)=>cache.set(k,v)},
+  URL,AbortController,setTimeout,clearTimeout,alert(){},
+  fetch:async url=>({ok:true,json:async()=>url.includes('ground-vehicles')?[]:rows})});
+ const run=code=>vm.runInContext(code,sandbox);
+ await run(html.split('<script>')[1].split('</script>')[0]);
+ assert.match(get('catalogStatus').textContent,/updated from/);
+ assert.equal(get('version').textContent,get('currentVersion').textContent);
+ get('patchNotes').onclick();
+ assert.ok(get('history').open);
+ const review=()=>get('checkRows').innerHTML;
+ assert.match(review(),/Prospector/);
+ assert.match(review(),/Repair &lt;example&gt;/);
+ assert.doesNotMatch(review(),/Galaxy|Hyūn|New Hybrid/);
+ await run('syncPublicCatalog()');
+ assert.match(get('catalogStatus').textContent,/cached/);
+ assert.ok(run("publicClassification('New Hybrid').secondary.includes('salvage')"));
+ run("importFleet([{name:'Prospector'}],'test.json')");
+ const edit=value=>get('content').change({target:{matches:()=>true,dataset:{edit:'role',id:'0'},value}});
+ edit('science');
+ prospector.career='Mining';
+ await get('checkUpdates').click();
+ assert.equal(run("publicClassification('Prospector').role"),'mining');
+ assert.equal(run('ships[0].role'),'science');
+ assert.match(review(),/Your roster/);
+ assert.doesNotMatch(review(),/Repair/);
+ edit('review');
+ await get('checkUpdates').click();
+ assert.equal(run('ships[0].role'),'review');
+}
+testRefresh().catch(err=>{console.error(err);process.exitCode=1});
