@@ -39,15 +39,45 @@ header{padding:28px max(24px,calc((100vw - 1500px)/2)) 0}main{max-width:1528px;m
 .fan-notice{margin-top:17px;padding:13px 15px;border:1px solid #5f648f;background:#1a203a;border-radius:11px;font-size:13px;line-height:1.6;color:#e1e6f5}.fan-notice a{color:#b5d9ff}.foot{padding-top:20px;color:var(--low);font-size:11px;line-height:1.7;border-top:1px solid #2b3854;margin-top:30px}.foot a{color:#a3caff}.notice{display:none;color:#89ddbb;font-weight:700;font-size:12px}.noresults{padding:30px;text-align:center;color:var(--muted)}
 .share-dialog{width:min(1100px,94vw);max-height:92vh;border:1px solid #5a6898;border-radius:15px;padding:0;background:#121a30;color:var(--text);box-shadow:0 26px 95px #0009}.share-dialog::backdrop{background:#040716df}.share-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:17px 21px;border-bottom:1px solid var(--edge)}.share-dialog-head h2{font-size:18px;margin:0 0 4px}.share-dialog-head p{color:var(--muted);font-size:12px;margin:0}.share-dialog-head .btn{padding:5px 10px}.share-preview{padding:16px;max-height:65vh;overflow:auto;background:#0b1020}.share-preview img{display:block;width:100%;height:auto;border:1px solid #38496e;border-radius:8px}.share-preview img.full-size{width:3840px;max-width:none}.share-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:13px 20px}.share-actions .share-tip{color:var(--muted);font-size:11px;margin-left:auto}
 @media(max-width:900px){.cardgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.coverage-layout{grid-template-columns:1fr}.hero h1{font-size:30px}.matrix th:first-child{width:196px}}@media(max-width:600px){main{padding:0 12px 40px}header{padding:17px 12px 0}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cardgrid{grid-template-columns:1fr}.tab{padding:10px 9px;font-size:12px}.hero{padding-top:22px}.topactions{width:100%}.topactions .btn{flex:1;justify-content:center}.tabbar{gap:0}}
+#patchNotes{font-size:12px;color:#c7bdff;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:5px}
+#history{background:#121b30;color:#e5edff;width:min(570px,90vw);max-height:80vh;border:1px solid #47587b;border-radius:16px;padding:22px;box-sizing:border-box;line-height:1.55}
+#history::backdrop{background:#050918bf}
+#history form{float:right}
+#history h2{margin:0 0 16px}
+#history h3,#checks summary{color:#c4baff}
+#history h3{font-size:15px;margin:18px 0 4px}
+#history p,#history ul{font-size:14px;color:#c5d2ec;margin:6px 0}
+#history ul{padding-left:20px}
+#history a{color:#91caff}
+#checks{font-size:13px;color:#bbcae4;margin-bottom:14px}
+#checks summary{cursor:pointer;padding:8px 0;font-weight:600}
+#checkRows{max-height:320px;overflow:auto}
+#checkRows article{padding:10px 12px;border-top:1px solid #33415c;line-height:1.6;overflow-wrap:anywhere}
+#checkRows strong{color:#edf2ff}
+#checkRows small{display:block;color:#a4b7d7}
 </style>
 </head>
 <body>
 <header>
  <div class="topline">
-  <div class="identity"><div class="emblem">✦</div><div><small class="overline">Independent fleet planning</small><div><b>FLEET ATLAS</b> <span style="color:#7384a6;font-weight:600">/ Star Citizen</span></div></div></div>
+  <div class="identity"><div class="emblem">✦</div><div><small class="overline">Independent fleet planning</small> <button id="patchNotes" type="button" aria-haspopup="dialog"><span id="version"></span> · Patch notes</button><div><b>FLEET ATLAS</b> <span style="color:#7384a6;font-weight:600">/ Star Citizen</span></div></div></div>
   <div class="topactions"><label class="btn primary filebutton" title="Open a HangarXPLOR-style shiplist.json file">↑ Import fleet JSON <input type="file" accept=".json,application/json" id="importFile"></label><button class="btn" id="shareMap" type="button" title="Preview a shareable fleet career coverage graphic" disabled>↓ Fleet graphic</button><button class="btn" id="exportJson">↓ Export mapped JSON</button><button class="btn" id="exportCsv">↓ CSV</button><button class="btn" id="downloadSelf" title="Download a clean, self-contained HTML copy">↓ Offline copy</button></div>
  </div>
 </header>
+<dialog id="history" aria-labelledby="historyTitle">
+ <form method="dialog"><button class="btn">Close</button></form>
+ <h2 id="historyTitle">Fleet Atlas patch notes</h2>
+ <h3><span id="currentVersion">v2.1.0</span> · December 20, 2026</h3>
+ <ul><li>Ship updates now check multiple profession fields and equipment descriptions together.</li>
+ <li>Review possible missing roles alongside the catalog. Curated roles and roster edits stay in place.</li>
+ <li>Open this history from the version in the header, even offline.</li></ul>
+ <h3>November 23, 2026 · Hybrid ships</h3>
+ <p>The Gatac Hyūn counts toward mining and salvage. Search accepts names without accents. <a href="https://github.com/Smiffleblurf/sc-fleet-atlas/pull/9">#9</a></p>
+ <h3>November 17, 2026 · Fleet sharing and modules</h3>
+ <p>Added the HangarXPLOR guide, browser icon and shareable silhouette map. Optional and planned modules have separate markers and stay out of confirmed coverage. <a href="https://github.com/Smiffleblurf/sc-fleet-atlas/pull/4">#4</a> <a href="https://github.com/Smiffleblurf/sc-fleet-atlas/pull/5">#5</a> <a href="https://github.com/Smiffleblurf/sc-fleet-atlas/pull/6">#6</a> <a href="https://github.com/Smiffleblurf/sc-fleet-atlas/pull/7">#7</a> <a href="https://github.com/Smiffleblurf/sc-fleet-atlas/pull/8">#8</a></p>
+ <h3>November 1, 2026 · Fleet Atlas v2</h3>
+ <p>Added unowned ships, public catalog updates and refresh times. Moved generalists to the top of the matrix and improved search discovery. <a href="https://github.com/Smiffleblurf/sc-fleet-atlas/pull/1">#1</a> <a href="https://github.com/Smiffleblurf/sc-fleet-atlas/pull/2">#2</a> <a href="https://github.com/Smiffleblurf/sc-fleet-atlas/pull/3">#3</a></p>
+</dialog>
 <main>
 <div class="fan-notice">This is an unofficial Star Citizen fan site, not affiliated with the Cloud Imperium group of companies. All content on this site not authored by its host or users are property of their respective owners. <a href="https://robertsspaceindustries.com/" target="_blank" rel="noopener noreferrer">Official Star Citizen website</a>.</div>
 <section class="hero"><div><small class="overline">Community fleet planning • independent fan project</small><h1>Your fleet, by purpose.</h1><p>See career coverage, compare operational scales, and identify blind spots before adding another ship. Import a fresh JSON at any time. Your fleet stays in your browser; public ship data checks for updates when you open the site.</p></div><div class="hero-right" id="heroCount">✦ Import a fleet JSON to begin</div></section>
@@ -55,6 +85,11 @@ header{padding:28px max(24px,calc((100vw - 1500px)/2)) 0}main{max-width:1528px;m
 <div class="kpis" id="kpis"></div>
 <div class="tabbar"><div class="tabs" role="tablist"><button class="tab active" data-tab="matrix">Profession matrix</button><button class="tab" data-tab="coverage">Coverage & gaps</button><button class="tab" data-tab="roster">Fleet roster / edit</button></div><div class="data-note" id="datatag">Source: no fleet loaded</div></div>
 <div class="catalog-syncbar"><span id="catalogStatus" aria-live="polite">Catalog: bundled reference · checking Star Citizen Wiki API…</span><button type="button" class="btn" id="checkUpdates" title="Check the public ship reference for changes; your hangar file is never sent">↻ Check ship updates</button></div>
+<details id="checks" hidden>
+ <summary id="checkSummary"></summary>
+ <p>These suggestions compare public ship data with existing roles. Check the listed evidence before editing your roster. Optional modules are excluded. A missing label alone never removes a capability.</p>
+ <div id="checkRows"></div>
+</details>
 <div class="controls"><div class="search"><input id="search" type="search" placeholder="Find a ship, profession, or manufacturer…" aria-label="Search your ships and professions"></div><select id="laneFilter" class="select" aria-label="Career lane"><option value="ALL">All career lanes</option></select><label class="control-check" title="Display catalog ships not found in your imported fleet as greyed-out suggestions"><input type="checkbox" id="showUnowned" checked> Show ships not in my fleet</label><label class="control-check" title="Show built-in secondary capabilities and optional module-dependent roles. This preference is saved on this device."><input type="checkbox" id="includeSecondary" checked> Include secondary &amp; module roles</label><label class="control-check"><input type="checkbox" id="hideEmpty"> Hide empty roles</label></div>
 <div class="explainer" id="helpText"><strong>Reading the matrix:</strong> Each ship is placed in its <strong>primary professional role</strong> and an <strong>approximate operating-crew tier</strong> (not an official minimum crew specification). Ground vehicles are separated into their own column. Greyed-out ship names are catalog references <strong>not found in your imported fleet</strong>; turn them off with the toggle. They are not counted as owned or included in gap calculations. <strong>Secondary capabilities</strong> are built-in; <strong>module roles</strong> require a specific configuration and appear as dotted chips. Amber dotted chips indicate planned modules. A hull alone does not guarantee access to a module, so module roles do not count as confirmed coverage. These are editorial planning estimates, not official crew specifications or gameplay guarantees. New or ambiguous professions may require review.</div>
 <div id="content"></div>
@@ -86,7 +121,7 @@ let importedFilename='';
 const LIVE_CATALOG_URL='https://api.star-citizen.wiki/api/shipmatrix/vehicles';
 const LIVE_GROUND_URL='https://api.star-citizen.wiki/api/ground-vehicles';
 const COMMUNITY_BACKUP_URL='https://raw.githubusercontent.com/meoiswa/rsi-ship-matrix/main/data/ships.json';
-const CATALOG_CACHE_KEY='scfa-public-ship-catalog-v5';
+const CATALOG_CACHE_KEY='scfa-public-ship-catalog-v6';
 const CATALOG_CACHE_AGE=12*60*60*1000;
 const SECONDARY_PREF_KEY='scfa-include-secondary-v1';
 const KNOWN_GROUND=/^(nox|dragonfly|hoverquad|g12|x1|ranger|cyclone|pulse|roc|ptv|stv|utv|mule|ursa|nova|storm|atls|csv-sm|lynx|mdc|mtc|spartan|ballista|centurion)(\b|[- ])/i;
@@ -99,61 +134,121 @@ function englishLabel(value){
  if(typeof value==='object')return englishLabel(value.en||value.en_EN||value.name||value.label||value.slug||value.value||value.type||value.code||'');
  return '';
 }
+const professionFields=['foci','focus','role','career','vehicle_role','classification','class','type','category'];
+function publicLabels(row){
+ return Object.fromEntries(professionFields.map(key=>[key,englishLabel(row[key]).slice(0,300)]).filter(([,value])=>value.trim()));
+}
+const professionRules=[
+ [/science|research/,'science'],
+ [/refin|processing/,'refining'],
+ [/\bmining\b|prospect/,'mining'],
+ [/salvag(?:e|ing)/,'salvage'],
+ [/construct/,'construction'],
+ [/repair/,'repair'],
+ [/refuel/,'fuel'],
+ [/recovery|towing/,'towing'],
+ [/medical|ambulance/,'medical'],
+ [/report|news/,'reporting'],
+ [/racing|competition/,'racing'],
+ [/bomber|strike/,'strike'],
+ [/minelayer/,'minelaying'],
+ [/interdict|electronic warfare|data interdiction/,'ew'],
+ [/boarding|dropship|military transport/,'assault'],
+ [/heavy fighter/,'heavyfighter'],
+ [/fighter|snub/,'fighter'],
+ [/destroyer|frigate|battlecruiser|corvette|capital ship/,'warship'],
+ [/gunship|gun ship|patrol/,'gunship'],
+ [/passenger/,'passenger'],
+ [/data runner|data transport|data courier/,'data'],
+ [/carrier/,'carrier'],
+ [/heavy freight|heavy cargo/,'heavyfreight'],
+ [/medium freight|medium cargo|freighter/,'freight'],
+ [/\bfreight\b|\bcargo\b(?!\s+(?:space|capacity|hold|grid))/,'courier'],
+ [/luxury|touring/,'touring'],
+ [/expedition|deep space/,'expedition'],
+ [/pathfinder|recon|exploration/,'scout'],
+];
+const conditional=/\b(?:modules?|modular|optional|planned|future|concept|upgrades?|without|not|no|cannot)\b/i;
 function classifyPublicShip(row){
  const name=englishLabel(row.name||row.ship_name||row.vehicle_name).trim().slice(0,160);
  if(!name)return null;
- const category=englishLabel(row.classification||row.class||row.type||row.category).toLowerCase();
- const focus=englishLabel(row.foci||row.focus||row.role||row.career||row.vehicle_role||row.description).toLowerCase().slice(0,240);
- const description=englishLabel(row.description).toLowerCase().slice(0,800);
+ const labels=publicLabels(row);
+ const category=['classification','class','type','category'].map(k=>labels[k]||'').join(' ').toLowerCase();
+ const description=englishLabel(row.description).slice(0,800);
  const ground=category.includes('ground')||category.includes('gravlev')||row.is_ground_vehicle===true||row.is_vehicle===true||row.is_gravlev===true||KNOWN_GROUND.test(name);
  const crewV=row.crewMax??row.max_crew??row.crew_max??row.crew?.max??row.crew??row.crewMin??row.min_crew??row.crew?.min;
  const crew=Number(crewV);const crewN=Number.isFinite(crew)&&crew>0&&crew<500?crew:null;
- const phrase=category+' '+focus;
- // Exact dual-industrial focus is trustworthy; descriptions require an explicit
- // built-in equipment claim. Mere cargo capacity and planned modules do not
- // establish a profession.
- const focusDual=/\bmining\b/.test(focus)&&/\bsalvag(?:e|ing)\b/.test(focus);
- const equippedDual=/\b(?:industrial|generalist|multi.?role)\b/.test(category+' '+focus)&&
-   /\bmining\b/.test(description)&&/\bsalvag(?:e|ing)\b/.test(description)&&
-   /\b(?:standard|equipped|equipment|built|designed|both)\b/.test(description)&&
-   !/\b(?:modules?|modular|planned|future|concept)\b/.test(description);
+ const signals=Object.entries(labels).flatMap(([key,value])=>value.split(/[,;|]/).map(part=>[key,part.trim()])).filter(([,v])=>!conditional.test(v));
+ const phrase=signals.map(([,v])=>v.toLowerCase()).join(' ');
+ const evidence=new Map();
+ function collect(key,value){
+  let text=value.toLowerCase().replace(/[_-]/g,' ');
+  for(const [pattern,id] of professionRules){
+   if(!pattern.test(text))continue;
+   if(!evidence.has(id))evidence.set(id,key+' · '+value);
+   // Consume specific terms so "heavy fighter" does not also yield "fighter".
+   text=text.replace(new RegExp(pattern,'g'),' ');
+  }
+ }
+ if(!ground){
+  for(const [key,value] of signals)collect(key,value);
+ }
+ const focusDual=evidence.has('mining')&&evidence.has('salvage');
+ const structuredRole=evidence.keys().next().value;
+ // Descriptions are weaker evidence. Limit them to explicit purpose or equipment claims.
+ for(const sentence of description.split(/[.!?]/)){
+  if(ground||conditional.test(sentence))continue;
+  const claim=sentence.match(/\b(?:equipped with|designed for|built for|comes? standard with|coming standard with|specializes in|purpose-built for)\s+(.+)/i);
+  if(claim)collect('description',claim[1].replace(/\b(?:[\d,.]+\s*SCU(?: of)?\s*)?cargo (?:space|hold|capacity|grid)\b/ig,''));
+ }
+ const equippedDual=(!structuredRole||['mining','salvage'].includes(structuredRole))&&
+  evidence.has('mining')&&evidence.has('salvage');
  const dualIndustry=!ground&&(focusDual||equippedDual);
  let role='review';
  if(ground){role=/mining|industrial/.test(phrase)&&/^roc/i.test(name)?'surfacemining':/racing|competition/.test(phrase)?'groundracing':/combat|anti.?air|military|assault|fighter/.test(phrase)?'groundcombat':/recon|explor|scout/.test(phrase)?'groundscout':'groundutility'}
  else if(dualIndustry)role='mining';
- else if(/science|research/.test(phrase))role='science';
- else if(/refin|processing/.test(phrase))role='refining';
- else if(/mining|prospect/.test(phrase))role='mining';
- else if(/salvage/.test(phrase))role='salvage';
- else if(/construct/.test(phrase))role='construction';
- else if(/repair/.test(phrase))role='repair';
- else if(/refuel/.test(phrase))role='fuel';
- else if(/recovery|towing/.test(phrase))role='towing';
- else if(/medical|ambulance/.test(phrase))role='medical';
- else if(/report|news/.test(phrase))role='reporting';
- else if(/racing|competition/.test(phrase))role='racing';
- else if(/bomber|strike/.test(phrase))role='strike';
- else if(/minelayer/.test(phrase))role='minelaying';
- else if(/interdict|electronic warfare|data interdiction/.test(phrase))role='ew';
- else if(/boarding|dropship|military transport/.test(phrase))role='assault';
- else if(/heavy fighter/.test(phrase))role='heavyfighter';
- else if(/fighter|snub/.test(phrase))role='fighter';
- else if(/destroyer|frigate|battlecruiser|corvette|capital ship/.test(phrase))role='warship';
- else if(/gunship|gun ship|patrol/.test(phrase))role='gunship';
+ else if(structuredRole)role=structuredRole;
  else if(category.includes('combat'))role='fighter';
- else if(/passenger/.test(phrase))role='passenger';
- else if(/data runner|data transport|data courier/.test(phrase))role='data';
- else if(/carrier/.test(phrase))role='carrier';
- else if(/heavy freight|heavy cargo/.test(phrase))role='heavyfreight';
- else if(/medium freight|medium cargo|freighter/.test(phrase))role='freight';
- else if(/freight|cargo/.test(phrase))role='courier';
- else if(/luxury|touring/.test(phrase))role='touring';
- else if(/expedition|deep space/.test(phrase))role='expedition';
- else if(/pathfinder|recon|exploration/.test(phrase))role='scout';
  else if(/starter|multi.?role|generalist/.test(phrase))role='generalist';
- // A novel name without reliable career metadata must not be invented as a fighter.
+ else if(evidence.size===1)role=evidence.keys().next().value;
+ if(ground&&role!=='groundutility')evidence.set(role,phrase);
  const tier=tierForCount(crewN,ground);
- return {name, role:validRole(role)?role:'review',tier,secondary:dualIndustry?['salvage']:[],manufacturer:englishLabel(row.manufacturer).slice(0,120),source:'live'};
+ return {name,role:validRole(role)?role:'review',tier,secondary:dualIndustry?['salvage']:[],
+  manufacturer:englishLabel(row.manufacturer).slice(0,120),source:'live',evidence};
+}
+let publicEvidence=new Map();
+function missingRoles(model,evidence){
+ const known=new Set([model.role,...(model.secondary||[]),...(model.moduleRoles||[]).map(m=>m.role)]);
+ // A broader public label alone does not imply a second capability.
+ if(known.has('heavyfighter'))known.add('fighter');
+ if(known.has('heavyfreight')||known.has('freight'))known.add('courier');
+ return [...evidence].filter(([id])=>!known.has(id));
+}
+function renderChecks(){
+ const results=[];
+ const labels=ids=>ids.map(id=>roleById[id]?.label||id).join(' + ');
+ function compare(model,source,key){
+  const evidence=publicEvidence.get(key);
+  if(!evidence)return;
+  const missing=missingRoles(model,evidence);
+  if(!missing.length)return;
+  const current=labels([model.role,...(model.secondary||[])]);
+  const suggested=labels(missing.map(([id])=>id));
+  const why=[...new Set(missing.map(([,reason])=>reason))].join(' • ');
+  results.push(`<article><strong>${esc(model.name)}</strong> · ${source}<br>Current · ${esc(current)}<br>Review · ${esc(suggested)}<small>${esc(why)}</small></article>`);
+ }
+ for(const [key,model] of remoteMatchByName)compare(model,'Catalog',key);
+ const seen=new Set();
+ for(const ship of ships){
+  if(seen.has(ship.groupKey))continue;
+  seen.add(ship.groupKey);
+  const key=normalizeAlias(ship.officialName||ship.name);
+  const ref=remoteMatchByName.get(key);
+  if(!ref||ref.role!==ship.role||labels(ref.secondary)!==labels(ship.secondary))compare(ship,'Your roster',key);
+ }
+ el('checks').hidden=![...publicEvidence.values()].some(items=>items.size);
+ el('checkSummary').textContent=results.length?'Profession review · '+results.length+' possible discrepancies':'Profession review · No discrepancies detected';
+ el('checkRows').innerHTML=results.sort().join('');
 }
 function rebuildReferenceModels(liveRows=[]){
  const map=new Map();
@@ -161,7 +256,16 @@ function rebuildReferenceModels(liveRows=[]){
  for(const c of BUILTIN_REFERENCE)put(c);
  // Live data can add new craft. Curated rules still take precedence over
  // automatically inferred classifications for existing craft.
- for(const row of liveRows){const publicData=classifyPublicShip(row);if(publicData)put(publicData)}
+ publicEvidence=new Map();
+ for(const row of liveRows){
+  const data=classifyPublicShip(row);
+  if(!data)continue;
+  const {evidence,...model}=data;
+  put(model);
+  const key=normalizeAlias(model.name);
+  if(!publicEvidence.has(key))publicEvidence.set(key,new Map());
+  for(const [id,reason] of evidence)publicEvidence.get(key).set(id,reason);
+ }
  for(const [name,info] of Object.entries(BUNDLE.rulebook))put({name,...info},true);
  referenceModels=[...map.values()];
  remoteMatchByName=new Map(referenceModels.map(x=>[normalizeAlias(x.name),x]));
@@ -176,8 +280,8 @@ function repairUnknownFleetEntries(){
   if(ship.role!=='review'&&ship.tier!=='unknown')continue;
   const match=publicClassification(ship.officialName||ship.name,ship.ship_code)||remoteMatchByName.get(normalizeAlias(ship.name));
   if(!match)continue;
-  if(ship.role==='review'&&match.role!=='review'){ship.role=match.role;ship.secondary=[...(match.secondary||[])];ship.moduleRoles=[...(match.moduleRoles||[])];fixed++}
-  if(ship.tier==='unknown'&&match.tier!=='unknown')ship.tier=match.tier;
+  if(!ship.roleEdited&&ship.role==='review'&&match.role!=='review'){ship.role=match.role;ship.secondary=[...(match.secondary||[])];ship.moduleRoles=[...(match.moduleRoles||[])];fixed++}
+  if(!ship.tierEdited&&ship.tier==='unknown'&&match.tier!=='unknown')ship.tier=match.tier;
  }
  if(fixed&&importedFilename)updateImportSource();
 }
@@ -242,7 +346,7 @@ async function getPublicModels(){
 async function syncPublicCatalog(force=false){
  const btn=el('checkUpdates');btn.disabled=true;
  const cached=readPublicCache();
- if(cached){rebuildReferenceModels(cached.rows);repairUnknownFleetEntries();render()}
+ if(!force&&cached){rebuildReferenceModels(cached.rows);repairUnknownFleetEntries();render()}
  if(!force && cached && Date.now()-cached.checked<CATALOG_CACHE_AGE){catalogStatus(`${referenceModels.length} models · cached public data · last checked ${catalogCheckTime(cached.checked)}`);btn.disabled=false;return}
  catalogStatus(`${referenceModels.length} models · checking public source…`);
  try{
@@ -250,9 +354,8 @@ async function syncPublicCatalog(force=false){
   // Only store a narrow, non-sensitive subset of public information.
   const distilled=rows.map(x=>({
    name:englishLabel(x.name||x.ship_name||x.vehicle_name),
-   classification:englishLabel(x.classification||x.class||x.type||x.category),
-   focus:englishLabel(x.foci||x.focus||x.role||x.career||x.vehicle_role),
-    description:englishLabel(x.description).slice(0,800),
+   ...publicLabels(x),
+   description:englishLabel(x.description).slice(0,800),
    crewMax:x.crewMax??x.max_crew??x.crew_max??x.crew?.max??x.crew??x.crewMin??x.min_crew??null,
    is_ground_vehicle:x.is_ground_vehicle===true||x.is_vehicle===true,
    is_gravlev:x.is_gravlev===true,
@@ -369,7 +472,7 @@ function renderRoster(){
  el('content').innerHTML=`<section class="block"><div class="block-title"><div class="lane-accent"></div><h2>Ship inventory</h2><span class="count">${a.length} entries • editable roles and tiers</span></div><div class="explainer">This tab lists <strong>only ships in your imported fleet JSON</strong>. New unowned ships are shown in the Profession Matrix, not this inventory. If a newly acquired ship is missing here, export and import a fresh HangarXPLOR JSON. Change <strong>primary role</strong> or <strong>crew-tier assignment</strong> directly below. Changes immediately affect the chart and are included in <strong>Export mapped JSON</strong>. To reuse them after reopening this HTML, import that mapped JSON. Optional module roles are possibilities, not confirmed installations. Editing a ship type updates matching copies.</div><div class="table-viewport"><table class="roster"><thead><tr><th style="width:20%">Ship / vehicle</th><th style="width:20%">Manufacturer</th><th style="width:25%">Primary profession</th><th style="width:17%">Crew tier</th><th>Other capabilities</th><th>LTI</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No imported ships match this search. For unowned ships, check the Profession Matrix.</td></tr>'}</tbody></table></div></section>`;
 }
 function showEmpty(){el('content').innerHTML=`<section class="panel" style="text-align:center;padding:55px 20px"><h2 style="font-size:24px;margin:0 0 12px">Your fleet starts here</h2><p>Import a HangarXPLOR-style JSON file to create your profession map and gap analysis. No fleet is preloaded, and your file stays in this browser.</p><p>Don't have a file yet? <a href="#importGuide" id="openImportGuide">See how to export your hangar JSON</a>.</p><label class="btn primary filebutton" style="margin-top:12px">↑ Choose fleet JSON <input type="file" accept=".json,application/json" id="emptyImport"></label><p style="font-size:11px">Your fleet is never uploaded to a server. No accounts or trackers.</p></section>`;el('emptyImport').addEventListener('change',handleImport);el('openImportGuide').addEventListener('click',()=>{el('importGuide').open=true})}
-function render(){renderKpis();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab)); if(tab==='matrix')renderMatrix(); else if(tab==='coverage')renderCoverage(); else renderRoster()}
+function render(){renderChecks();renderKpis();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab)); if(tab==='matrix')renderMatrix(); else if(tab==='coverage')renderCoverage(); else renderRoster()}
 function exportBlob(blob,name){const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000)}
 function exportMapped(){const out={format:'Fleet Atlas annotated fleet 1.0',created:new Date().toISOString(),ships:ships.map(({_id,...s})=>s)};exportBlob(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),'fleet-atlas-mapped.json')}
 function csvField(v){return '"'+String(v??'').replaceAll('"','""')+'"'}
@@ -415,7 +518,7 @@ function importFleet(json,filename){
    const rawName=[s.name,s.ship_name,s.ship_code].find(v=>typeof v==='string'&&v.trim())||`Unknown entry ${i+1}`;
    const name=rawName.slice(0,160);
    const shipCode=typeof s.ship_code==='string'?s.ship_code.slice(0,120):'';
-   const canon=publicClassification(s.ship_name||name,shipCode)||publicClassification(name,shipCode)||null;
+   const canon=publicClassification(s.ship_name||s.officialName||name,shipCode)||publicClassification(name,shipCode)||null;
    const role=typeof s.role==='string'&&roleById[s.role]?s.role:(canon?.role||'review');
    const tier=typeof s.tier==='string'&&tierLabels[s.tier]?s.tier:(canon?.tier||'unknown');
    const moduleRoles=canon?.moduleRoles||[];
@@ -423,8 +526,8 @@ function importFleet(json,filename){
    // Old mapped exports may have mistaken optional modules for inherent secondaries.
    const secondary=(Array.isArray(s.secondary)?s.secondary.filter(r=>typeof r==='string'&&roleById[r]).slice(0,20):canon?.secondary||[]).filter(r=>!conditionalRoleIds.has(r));
    if(role==='review')unrecognized++;
-   const officialName=typeof s.ship_name==='string'&&s.ship_name.trim()?s.ship_name:name;
-   return {_id:i,ship_code:shipCode,name,officialName,groupKey:shipCode||officialName,manufacturer:typeof s.manufacturer==='string'?s.manufacturer.slice(0,160):typeof s.manufacturer_name==='string'?s.manufacturer_name.slice(0,160):'Unknown manufacturer',lti:!!s.lti,role,tier,secondary,moduleRoles,note:canon?.note||''};
+   const officialName=[s.ship_name,s.officialName].find(v=>typeof v==='string'&&v.trim())?.slice(0,160)||name;
+   return {_id:i,roleEdited:s.roleEdited===true,tierEdited:s.tierEdited===true,ship_code:shipCode,name,officialName,groupKey:shipCode||officialName,manufacturer:typeof s.manufacturer==='string'?s.manufacturer.slice(0,160):typeof s.manufacturer_name==='string'?s.manufacturer_name.slice(0,160):'Unknown manufacturer',lti:!!s.lti,role,tier,secondary,moduleRoles,note:canon?.note||''};
  });
  ships=next;importedFilename=filename;updateImportSource();
  render();alert(`Imported ${ships.length} assets (${new Set(ships.map(s=>s.ship_code||s.name)).size} ship types).${unrecognized?'\n'+unrecognized+' unfamiliar entries need classification.':''}`);
@@ -434,7 +537,9 @@ const sel=el('laneFilter');for(const lane of lanes){const opt=document.createEle
 try{const saved=localStorage.getItem(SECONDARY_PREF_KEY);if(saved!==null)el('includeSecondary').checked=saved==='true'}catch(_){ }
 el('checkUpdates').addEventListener('click',()=>syncPublicCatalog(true));el('search').addEventListener('input',render);el('laneFilter').addEventListener('change',render);el('includeSecondary').addEventListener('change',()=>{try{localStorage.setItem(SECONDARY_PREF_KEY,String(el('includeSecondary').checked))}catch(_){ }render()});el('showUnowned').addEventListener('change',render);el('hideEmpty').addEventListener('change',render);document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));el('exportJson').addEventListener('click',exportMapped);el('exportCsv').addEventListener('click',exportCsv);el('shareMap').addEventListener('click',openFleetGraphic);el('shareZoom').addEventListener('click',()=>{const zoomed=el('shareImage').classList.toggle('full-size');el('shareZoom').textContent=zoomed?'Fit to window':'View 100% size';el('shareZoom').setAttribute('aria-pressed',String(zoomed))});el('sharePng').addEventListener('click',downloadFleetPng);el('shareSvg').addEventListener('click',downloadFleetSvg);el('shareClose').addEventListener('click',closeFleetGraphic);el('shareDialog').addEventListener('close',()=>{el('shareImage').removeAttribute('src');if(shareObjectUrl)URL.revokeObjectURL(shareObjectUrl);shareObjectUrl=null;shareGraphic=null});el('downloadSelf').addEventListener('click',()=>exportBlob(new Blob([DOWNLOAD_SOURCE],{type:'text/html;charset=utf-8'}),'fleet-atlas-offline.html'));
 el('importFile').addEventListener('change',handleImport);
-el('content').addEventListener('change',e=>{const tgt=e.target;if(!tgt.matches('select[data-edit]'))return;const id=Number(tgt.dataset.id),key=tgt.dataset.edit;const chosen=ships.find(s=>s._id===id);if(!chosen)return;for(const s of ships){if(s.groupKey===chosen.groupKey)s[key]=tgt.value}render()});
+el('content').addEventListener('change',e=>{const tgt=e.target;if(!tgt.matches('select[data-edit]'))return;const id=Number(tgt.dataset.id),key=tgt.dataset.edit;const chosen=ships.find(s=>s._id===id);if(!chosen)return;for(const s of ships){if(s.groupKey===chosen.groupKey){s[key]=tgt.value;s[key+"Edited"]=true}}render()});
+el('version').textContent=el('currentVersion').textContent;
+el('patchNotes').onclick=()=>el('history').showModal();
 render();syncPublicCatalog();
 </script>
 </body>
