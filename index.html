@@ -55,6 +55,44 @@ header{padding:28px max(24px,calc((100vw - 1500px)/2)) 0}main{max-width:1528px;m
 #checkRows article{padding:10px 12px;border-top:1px solid #33415c;line-height:1.6;overflow-wrap:anywhere}
 #checkRows strong{color:#edf2ff}
 #checkRows small{display:block;color:#a4b7d7}
+[hidden]{display:none!important}
+.hero{align-items:center;gap:14px}
+.hero p{max-width:670px}
+#sampleCard{flex:1 1 300px;max-width:440px;padding:16px 18px;border-radius:14px;border:1px solid #54488b;background:linear-gradient(115deg,#292347,#152846)}
+#sampleCard p{font-size:13px;color:#d1dcf7;margin:6px 0 12px}
+#sampleCard .btn{padding:9px 16px}
+#sampleCard a,.feedback a{color:#a1d4ff;font-weight:600;text-underline-offset:3px}
+#sampleCard a{margin-left:14px;font-size:13px;display:inline-block}
+.feedback{font-size:12px;color:#b4c3df;line-height:1.6;margin:0 0 12px}
+#checks{margin-bottom:4px}
+#checks summary{color:#b6caeb;font-size:12px}
+#checkRows h3{font-size:13px;color:#d3caff;margin:14px 0 8px}
+.data-note{overflow-wrap:anywhere;min-width:0}
+.filebutton:focus-within,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.scroll-hint{display:none}
+@media(max-width:760px){
+ .topactions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:7px}
+ .topactions .btn{min-width:0;font-size:12px;white-space:normal;min-height:42px;justify-content:center}
+ .topactions .filebutton{grid-column:1/-1}
+ .identity,.tabs,.block-title,.share-dialog-head{min-width:0;flex-wrap:wrap}
+ .identity .emblem{display:none}
+ #patchNotes{display:block;padding-left:0}
+ .tabbar,.tabs,#sampleCard{width:100%;max-width:none}
+ .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+ .tabs .tab{padding:10px 3px;white-space:normal;font-size:12px}
+ .data-note{padding:8px 0}
+ .search,.controls .select{flex:1 1 100%;min-width:0;max-width:none}
+ .controls{gap:4px}
+ .control-check{white-space:normal;min-height:40px}
+ .controls input,.controls select,.roster select{font-size:16px}
+ .matrix th:first-child{width:135px}
+ .matrix td:first-child{overflow-wrap:anywhere}
+ .scroll-hint{display:block;margin:10px 0;color:#aec7ed;font-size:12px}
+ .kpis{gap:8px}.kpi{min-width:0;padding:12px}
+ #sampleCard a{margin:8px}
+ .share-dialog-head{padding:14px}
+ .hero h1{font-size:28px}
+}
 </style>
 </head>
 <body>
@@ -67,7 +105,11 @@ header{padding:28px max(24px,calc((100vw - 1500px)/2)) 0}main{max-width:1528px;m
 <dialog id="history" aria-labelledby="historyTitle">
  <form method="dialog"><button class="btn">Close</button></form>
  <h2 id="historyTitle">Fleet Atlas patch notes</h2>
- <h3><span id="currentVersion">v2.1.0</span> · December 20, 2026</h3>
+ <h3><span id="currentVersion">v2.2.0</span> · December 20, 2026</h3>
+ <ul><li>Explore an eight-ship sample fleet without a hangar export. Try the coverage view, edit roles or make a fleet graphic.</li>
+ <li>Fleet suggestions appear separately from catalog suggestions. Broad exploration labels alone no longer trigger scouting suggestions.</li>
+ <li>Added a public feedback link, clearer first steps and smaller-screen controls. Fleet Atlas remains tracker-free.</li></ul>
+ <h3>v2.1.0 · December 20, 2026</h3>
  <ul><li>Ship updates now check multiple profession fields and equipment descriptions together.</li>
  <li>Review possible missing roles alongside the catalog. Curated roles and roster edits stay in place.</li>
  <li>Open this history from the version in the header, even offline.</li></ul>
@@ -80,20 +122,33 @@ header{padding:28px max(24px,calc((100vw - 1500px)/2)) 0}main{max-width:1528px;m
 </dialog>
 <main>
 <div class="fan-notice">This is an unofficial Star Citizen fan site, not affiliated with the Cloud Imperium group of companies. All content on this site not authored by its host or users are property of their respective owners. <a href="https://robertsspaceindustries.com/" target="_blank" rel="noopener noreferrer">Official Star Citizen website</a>.</div>
-<section class="hero"><div><small class="overline">Community fleet planning • independent fan project</small><h1>Your fleet, by purpose.</h1><p>See career coverage, compare operational scales, and identify blind spots before adding another ship. Import a fresh JSON at any time. Your fleet stays in your browser; public ship data checks for updates when you open the site.</p></div><div class="hero-right" id="heroCount">✦ Import a fleet JSON to begin</div></section>
+<section class="hero">
+ <div><small class="overline">Community fleet planning</small><h1>Your fleet, by purpose.</h1>
+ <p>Map your ships by profession and crew size, see where you have gaps and share a fleet graphic. Import a HangarXPLOR JSON file or try the sample fleet.</p>
+ <p><strong>Your fleet stays in this browser.</strong> No sign-in, fleet uploads or analytics.</p></div>
+ <div id="sampleCard">
+  <small class="overline" id="sampleLabel">Explore without an import</small>
+  <p id="sampleText">Compare eight ships, from the Hyūn with its built-in mining and salvage gear to the Galaxy with its optional modules.</p>
+  <button class="btn primary" type="button" id="trySample">Try a sample fleet</button>
+  <a href="#importGuide" id="sampleGuide">Get my fleet JSON</a>
+ </div>
+ <div class="hero-right" id="heroCount" role="status" hidden></div>
+</section>
 <details class="import-guide" id="importGuide"><summary><span class="import-guide-title">New here? How to get your fleet JSON</span></summary><div class="import-guide-body"><ol><li>Install <a href="https://hangarxplor.space/" target="_blank" rel="noopener noreferrer">HangarXPLOR</a> for <a href="https://chromewebstore.google.com/detail/hangarxplor/bhkgemjdepodofcnmekdobmmbifemhkc/" target="_blank" rel="noopener noreferrer">Chrome</a>, <a href="https://addons.mozilla.org/en-US/firefox/addon/star-citizen-hangar-xplorer/" target="_blank" rel="noopener noreferrer">Firefox</a>, or <a href="https://addons.opera.com/en/extensions/details/star-citizen-hangar-xplorer/" target="_blank" rel="noopener noreferrer">Opera</a>.</li><li>Sign in to RSI and open <a href="https://robertsspaceindustries.com/account/pledges" target="_blank" rel="noopener noreferrer">My Hangar</a>. Wait for HangarXPLOR to finish loading your hangar.</li><li>In HangarXPLOR, export your ships in <strong>Hangar Transfer Format (JSON)</strong>. Save the downloaded JSON file; you do not need the CSV export.</li><li>Return here, click <strong>Import fleet JSON</strong>, and select that file.</li></ol><p class="import-guide-note"><strong>Browser compatibility:</strong> Chrome is not required. HangarXPLOR offers Chrome, Firefox, and Opera extensions; Fleet Atlas itself works in modern browsers. Your JSON is read locally, never uploaded.</p></div></details>
-<div class="kpis" id="kpis"></div>
+<div class="kpis" id="kpis" hidden></div>
 <div class="tabbar"><div class="tabs" role="tablist"><button class="tab active" data-tab="matrix">Profession matrix</button><button class="tab" data-tab="coverage">Coverage & gaps</button><button class="tab" data-tab="roster">Fleet roster / edit</button></div><div class="data-note" id="datatag">Source: no fleet loaded</div></div>
 <div class="catalog-syncbar"><span id="catalogStatus" aria-live="polite">Catalog: bundled reference · checking Star Citizen Wiki API…</span><button type="button" class="btn" id="checkUpdates" title="Check the public ship reference for changes; your hangar file is never sent">↻ Check ship updates</button></div>
 <details id="checks" hidden>
  <summary id="checkSummary"></summary>
- <p>These suggestions compare public ship data with existing roles. Check the listed evidence before editing your roster. Optional modules are excluded. A missing label alone never removes a capability.</p>
+ <p>These are possible additions from public data. The full catalog includes your fleet. Suggestions never change your assignments. Check the listed evidence before editing your roster. Optional modules are excluded. A missing label alone never removes a capability.</p>
  <div id="checkRows"></div>
 </details>
+<div class="feedback"><a id="feedback" href="https://github.com/Smiffleblurf/sc-fleet-atlas/issues/new" target="_blank" rel="noopener noreferrer">Report a role or give feedback ↗</a> · Public GitHub issue. Include the ship variant, suggested role and a source. Leave out your hangar file and account details.</div>
 <div class="controls"><div class="search"><input id="search" type="search" placeholder="Find a ship, profession, or manufacturer…" aria-label="Search your ships and professions"></div><select id="laneFilter" class="select" aria-label="Career lane"><option value="ALL">All career lanes</option></select><label class="control-check" title="Display catalog ships not found in your imported fleet as greyed-out suggestions"><input type="checkbox" id="showUnowned" checked> Show ships not in my fleet</label><label class="control-check" title="Show built-in secondary capabilities and optional module-dependent roles. This preference is saved on this device."><input type="checkbox" id="includeSecondary" checked> Include secondary &amp; module roles</label><label class="control-check"><input type="checkbox" id="hideEmpty"> Hide empty roles</label></div>
 <div class="explainer" id="helpText"><strong>Reading the matrix:</strong> Each ship is placed in its <strong>primary professional role</strong> and an <strong>approximate operating-crew tier</strong> (not an official minimum crew specification). Ground vehicles are separated into their own column. Greyed-out ship names are catalog references <strong>not found in your imported fleet</strong>; turn them off with the toggle. They are not counted as owned or included in gap calculations. <strong>Secondary capabilities</strong> are built-in; <strong>module roles</strong> require a specific configuration and appear as dotted chips. Amber dotted chips indicate planned modules. A hull alone does not guarantee access to a module, so module roles do not count as confirmed coverage. These are editorial planning estimates, not official crew specifications or gameplay guarantees. New or ambiguous professions may require review.</div>
+<p class="scroll-hint" id="swipe">Swipe across the table to see more columns →</p>
 <div id="content"></div>
-<div class="foot"><strong>Accuracy & privacy.</strong> Ship names and quantities are provided by each visitor through a HangarXPLOR-style JSON. Profession tags and crew tiers are editorial planning assignments, not official current ship specifications; component availability, concept status and gameplay systems may change. This public app starts empty and includes no individual fleet, account IDs, pledge prices or account history. Imported files remain on your device and are never transmitted. The browser requests only public ship data from the community Star Citizen Wiki API (or a secondary public reference when unavailable); no account data is included in those requests. New ships appear when the upstream source adds them and the browser can reach it. The local catalog can lag official announcements; unmatched professions are shown as Needs classification. Unknown ships need manual review. Official career framework: <a href="https://support.robertsspaceindustries.com/hc/en-us/articles/360002696273-Ships-and-Vehicles" target="_blank" rel="noopener">RSI / CIG ship careers</a>. Public vehicle data: <a href="https://api.star-citizen.wiki/" target="_blank" rel="noopener">Star Citizen Wiki API</a> (primary); <a href="https://github.com/meoiswa/rsi-ship-matrix" target="_blank" rel="noopener">RSI Ship Matrix community snapshot</a> (fallback). Community ship career reference: <a href="https://starcitizen.tools/Comm-Link:The_Shipyard_-_Careers_and_Roles" target="_blank" rel="noopener">The Shipyard: Careers & Roles</a>.</div>
+<div class="foot"><strong>Accuracy & privacy.</strong> Ship names and quantities are provided by each visitor through a HangarXPLOR-style JSON. Profession tags and crew tiers are editorial planning assignments, not official current ship specifications; component availability, concept status and gameplay systems may change. This app starts empty. Its optional sample uses public ship names. It includes no personal fleet, account IDs, pledge prices or account history. Imported files remain on your device and are never transmitted. The browser requests only public ship data from the community Star Citizen Wiki API (or a secondary public reference when unavailable); no account data is included in those requests. New ships appear when the upstream source adds them and the browser can reach it. The local catalog can lag official announcements; unmatched professions are shown as Needs classification. Unknown ships need manual review. Official career framework: <a href="https://support.robertsspaceindustries.com/hc/en-us/articles/360002696273-Ships-and-Vehicles" target="_blank" rel="noopener">RSI / CIG ship careers</a>. Public vehicle data: <a href="https://api.star-citizen.wiki/" target="_blank" rel="noopener">Star Citizen Wiki API</a> (primary); <a href="https://github.com/meoiswa/rsi-ship-matrix" target="_blank" rel="noopener">RSI Ship Matrix community snapshot</a> (fallback). Community ship career reference: <a href="https://starcitizen.tools/Comm-Link:The_Shipyard_-_Careers_and_Roles" target="_blank" rel="noopener">The Shipyard: Careers & Roles</a>.</div>
 <div class="foot" style="margin-top:12px;border:0;padding-top:0"><strong>Ship silhouette artwork.</strong> Top-down thumbnails are derived from publicly available <a href="https://robertsspaceindustries.com/en/ship-matrix" target="_blank" rel="noopener noreferrer">RSI Holoviewer</a> models. Thanks to <a href="https://www.reddit.com/r/starcitizen/comments/1tmimsy/rsi_3d_model_download_links_odin_model_added/" target="_blank" rel="noopener noreferrer">DragonAceNL</a> for compiling the model-link index. Star Citizen and ship designs remain the property of CIG/RSI; the original meshes are not distributed here. Not every ship has a verified model yet. This fan site follows <a href="https://support.robertsspaceindustries.com/hc/en-us/articles/360006895793-Star-Citizen-Fankit-and-Fandom-FAQ" target="_blank" rel="noopener noreferrer">RSI fan-content guidance</a>.</div>
 </main>
 <dialog class="share-dialog" id="shareDialog" aria-labelledby="shareTitle"><div class="share-dialog-head"><div><h2 id="shareTitle">Fleet Career Map</h2><p>Preview your complete fleet by profession and operating scale before downloading.</p></div><button class="btn" id="shareClose" type="button" aria-label="Close graphic preview">Close</button></div><div class="share-preview"><img id="shareImage" alt="Fleet career map preview showing owned ships and profession coverage"></div><div class="share-actions"><button class="btn" id="shareZoom" type="button" aria-pressed="false">View 100% size</button><button class="btn primary" id="sharePng" type="button">↓ Download PNG</button><button class="btn" id="shareSvg" type="button">↓ Download SVG</button><span class="share-tip">Generated on this device. No hangar data is uploaded.</span></div></dialog>
@@ -118,6 +173,54 @@ const BUILTIN_REFERENCE=BUNDLE.referenceShips||[];
 let referenceModels=[];
 let remoteMatchByName=new Map();
 let importedFilename='';
+let sampleMode=false;
+const sampleShips=[
+ ['Arrow','Anvil Aerospace'],['C8R Pisces','Anvil Aerospace'],
+ ['Carrack','Anvil Aerospace'],['Cutlass Black','Drake Interplanetary'],
+ ['Galaxy','Roberts Space Industries'],['Hyūn','Gatac Manufacture'],
+ ['Prospector','Musashi Industrial & Starflight Concern'],['Vulture','Drake Interplanetary']
+];
+let savedView=null;
+function resetView(){
+ tab='matrix';
+ el('search').value='';
+ el('laneFilter').value='ALL';
+ el('hideEmpty').checked=false;
+}
+function exitSample(){
+ if(!sampleMode)return;
+ ships=[];sampleMode=false;importedFilename='';
+ resetView();
+ el('showUnowned').checked=savedView.unowned;
+ el('hideEmpty').checked=savedView.hide;
+ el('search').value=savedView.search;
+ el('laneFilter').value=savedView.lane;
+ savedView=null;
+ el('datatag').textContent='Source: no fleet loaded';
+ render();
+}
+function toggleSample(){
+ if(sampleMode)return exitSample();
+ if(ships.length)return;
+ savedView={unowned:el('showUnowned').checked,hide:el('hideEmpty').checked,
+  search:el('search').value,lane:el('laneFilter').value};
+ resetView();
+ el('showUnowned').checked=false;
+ el('hideEmpty').checked=true;
+ importFleet(sampleShips.map(([name,manufacturer])=>({name,manufacturer})),'Sample fleet',true);
+}
+function renderWelcome(){
+ const empty=!ships.length;
+ el('kpis').hidden=empty;
+ el('heroCount').hidden=empty||sampleMode;
+ el('sampleCard').hidden=!empty&&!sampleMode;
+ el('sampleLabel').textContent=sampleMode?'Sample fleet active':'Explore without an import';
+ el('trySample').textContent=sampleMode?'Exit sample':'Try a sample fleet';
+ el('sampleText').textContent=sampleMode?'Open Coverage & gaps or try Fleet graphic. Importing your own file replaces the sample and its edits.':sampleIntro;
+ el('exportJson').disabled=el('exportCsv').disabled=empty;
+ el('swipe').hidden=tab==='coverage'||(empty&&(tab!=='matrix'||!el('showUnowned').checked));
+}
+
 const LIVE_CATALOG_URL='https://api.star-citizen.wiki/api/shipmatrix/vehicles';
 const LIVE_GROUND_URL='https://api.star-citizen.wiki/api/ground-vehicles';
 const COMMUNITY_BACKUP_URL='https://raw.githubusercontent.com/meoiswa/rsi-ship-matrix/main/data/ships.json';
@@ -166,7 +269,7 @@ const professionRules=[
  [/\bfreight\b|\bcargo\b(?!\s+(?:space|capacity|hold|grid))/,'courier'],
  [/luxury|touring/,'touring'],
  [/expedition|deep space/,'expedition'],
- [/pathfinder|recon|exploration/,'scout'],
+ [/pathfind(?:er|ing)|recon|scout/,'scout'],
 ];
 const conditional=/\b(?:modules?|modular|optional|planned|future|concept|upgrades?|without|not|no|cannot)\b/i;
 function classifyPublicShip(row){
@@ -183,6 +286,9 @@ function classifyPublicShip(row){
  const evidence=new Map();
  function collect(key,value){
   let text=value.toLowerCase().replace(/[_-]/g,' ');
+  // Broad families describe a lane. Only specific terms support a specialty.
+  text=text.replace(/\bexploration\b/g,' ');
+  if(['type','category','class','classification'].includes(key)&&/^(cargo|freight|competition)$/.test(text.trim()))return;
   for(const [pattern,id] of professionRules){
    if(!pattern.test(text))continue;
    if(!evidence.has(id))evidence.set(id,key+' · '+value);
@@ -208,6 +314,8 @@ function classifyPublicShip(row){
  if(ground){role=/mining|industrial/.test(phrase)&&/^roc/i.test(name)?'surfacemining':/racing|competition/.test(phrase)?'groundracing':/combat|anti.?air|military|assault|fighter/.test(phrase)?'groundcombat':/recon|explor|scout/.test(phrase)?'groundscout':'groundutility'}
  else if(dualIndustry)role='mining';
  else if(structuredRole)role=structuredRole;
+ else if(/\bexploration\b/.test(phrase))role='scout';
+ else if(/^(cargo|freight)$/.test(category.trim()))role='courier';
  else if(category.includes('combat'))role='fighter';
  else if(/starter|multi.?role|generalist/.test(phrase))role='generalist';
  else if(evidence.size===1)role=evidence.keys().next().value;
@@ -225,9 +333,9 @@ function missingRoles(model,evidence){
  return [...evidence].filter(([id])=>!known.has(id));
 }
 function renderChecks(){
- const results=[];
+ const fleet=[],catalog=[];
  const labels=ids=>ids.map(id=>roleById[id]?.label||id).join(' + ');
- function compare(model,source,key){
+ function compare(model,source,key,results){
   const evidence=publicEvidence.get(key);
   if(!evidence)return;
   const missing=missingRoles(model,evidence);
@@ -237,18 +345,20 @@ function renderChecks(){
   const why=[...new Set(missing.map(([,reason])=>reason))].join(' • ');
   results.push(`<article><strong>${esc(model.name)}</strong> · ${source}<br>Current · ${esc(current)}<br>Review · ${esc(suggested)}<small>${esc(why)}</small></article>`);
  }
- for(const [key,model] of remoteMatchByName)compare(model,'Catalog',key);
+ for(const [key,model] of remoteMatchByName)compare(model,'Catalog',key,catalog);
  const seen=new Set();
  for(const ship of ships){
   if(seen.has(ship.groupKey))continue;
   seen.add(ship.groupKey);
   const key=normalizeAlias(ship.officialName||ship.name);
-  const ref=remoteMatchByName.get(key);
-  if(!ref||ref.role!==ship.role||labels(ref.secondary)!==labels(ship.secondary))compare(ship,'Your roster',key);
+  compare(ship,sampleMode?'Sample fleet':'Your roster',key,fleet);
  }
+ const fleetLabel=sampleMode?'Sample fleet':'Your roster';
  el('checks').hidden=![...publicEvidence.values()].some(items=>items.size);
- el('checkSummary').textContent=results.length?'Profession review · '+results.length+' possible discrepancies':'Profession review · No discrepancies detected';
- el('checkRows').innerHTML=results.sort().join('');
+ el('checkSummary').textContent='Role suggestions · '+(ships.length?fleetLabel+' ('+fleet.length+') · ':'')+'Full catalog ('+catalog.length+')';
+ const group=(title,rows)=>rows.length?'<h3>'+title+'</h3>'+rows.sort().join(''):'';
+ el('checkRows').innerHTML=group(fleetLabel,fleet)+group('Full catalog',catalog)||
+  '<p>No additional roles suggested by the available data.</p>';
 }
 function rebuildReferenceModels(liveRows=[]){
  const map=new Map();
@@ -384,7 +494,7 @@ const matchesLane=(s,lane,secondary)=>lane==='ALL'||roleById[s.role]?.lane===lan
 function getFiltered(){const f=currentFilter();return ships.filter(s=>matchesText(s,f.text)&&matchesLane(s,f.lane,f.secondary))}
 const sumCount=(arr,role,sec)=>arr.reduce((n,s)=>n+(hasRole(s,role,sec)?1:0),0);
 const uniqueCount=()=>new Set(ships.map(s=>s.ship_code||s.name)).size;
-function renderKpis(){const ownedRoles=new Set(ships.map(s=>s.role).filter(r=>r!=='review'));const roles=roleList.filter(r=>r.id!=='review');const large=ships.filter(s=>['multi','fleet'].includes(s.tier)).length;el('shareMap').disabled=!ships.length;el('heroCount').textContent=`✦ ${ships.length} fleet entries • ${ships.filter(s=>s.role==='review').length} need review`;el('kpis').innerHTML=[['Fleet assets',ships.length,'Ships, vehicles and suits · quantities included'],['Distinct variants',uniqueCount(),`${ships.length-uniqueCount()} additional entries beyond distinct types`],['Career specialties',ownedRoles.size+' / '+roles.length,'Primary profession lanes represented'],['Large-scale assets',large,'5+ operating-crew tier • planning estimate']].map(([label,n,sub])=>`<div class="kpi"><div class="lbl">${esc(label)}</div><div class="num">${esc(n)}</div><div class="sub">${esc(sub)}</div></div>`).join('')}
+function renderKpis(){const ownedRoles=new Set(ships.map(s=>s.role).filter(r=>r!=='review'));const roles=roleList.filter(r=>r.id!=='review');const large=ships.filter(s=>['multi','fleet'].includes(s.tier)).length;el('shareMap').disabled=!ships.length;el('heroCount').textContent=`✦ ${sampleMode?"Sample · ":""}${ships.length} fleet entries • ${ships.filter(s=>s.role==='review').length} need review`;el('kpis').innerHTML=[['Fleet assets',ships.length,'Ships, vehicles and suits · quantities included'],['Distinct variants',uniqueCount(),`${ships.length-uniqueCount()} additional entries beyond distinct types`],['Career specialties',ownedRoles.size+' / '+roles.length,'Primary profession lanes represented'],['Large-scale assets',large,'5+ operating-crew tier • planning estimate']].map(([label,n,sub])=>`<div class="kpi"><div class="lbl">${esc(label)}</div><div class="num">${esc(n)}</div><div class="sub">${esc(sub)}</div></div>`).join('')}
 function groupShips(arr){let map=new Map();for(const s of arr){const k=s.groupKey+'::'+s.role+'::'+s.tier;if(!map.has(k))map.set(k,{ship:s,n:0});map.get(k).n++}return [...map.values()].sort((a,b)=>a.ship.name.localeCompare(b.ship.name))}
 function renderMatrix(){
  if(!ships.length&&!el('showUnowned').checked){showEmpty();return}
@@ -469,10 +579,10 @@ function renderRoster(){
   return inherent.join(' · ')+(inherent.length&&modules.length?' · ':'')+modules.join(' ')||'—';
  };
  const rows=a.map(s=>`<tr><td><div class="ship-name">${esc(s.name)}</div><div class="dim">${esc(s.ship_code)}</div></td><td>${esc(s.manufacturer)}</td><td><select data-edit="role" data-id="${s._id}" aria-label="Role for ${esc(s.name)}">${roleOpts(s.role)}</select></td><td><select data-edit="tier" data-id="${s._id}" aria-label="Tier for ${esc(s.name)}">${tierOpts(s.tier)}</select></td><td><div class="dim" title="${esc(s.note||'')}">${otherCapabilities(s)}</div></td><td>${s.lti?'<span class="tag green">LTI</span>':'<span class="dim">—</span>'}</td></tr>`).join('');
- el('content').innerHTML=`<section class="block"><div class="block-title"><div class="lane-accent"></div><h2>Ship inventory</h2><span class="count">${a.length} entries • editable roles and tiers</span></div><div class="explainer">This tab lists <strong>only ships in your imported fleet JSON</strong>. New unowned ships are shown in the Profession Matrix, not this inventory. If a newly acquired ship is missing here, export and import a fresh HangarXPLOR JSON. Change <strong>primary role</strong> or <strong>crew-tier assignment</strong> directly below. Changes immediately affect the chart and are included in <strong>Export mapped JSON</strong>. To reuse them after reopening this HTML, import that mapped JSON. Optional module roles are possibilities, not confirmed installations. Editing a ship type updates matching copies.</div><div class="table-viewport"><table class="roster"><thead><tr><th style="width:20%">Ship / vehicle</th><th style="width:20%">Manufacturer</th><th style="width:25%">Primary profession</th><th style="width:17%">Crew tier</th><th>Other capabilities</th><th>LTI</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No imported ships match this search. For unowned ships, check the Profession Matrix.</td></tr>'}</tbody></table></div></section>`;
+ el('content').innerHTML=`<section class="block"><div class="block-title"><div class="lane-accent"></div><h2>Ship inventory</h2><span class="count">${a.length} entries • editable roles and tiers</span></div><div class="explainer">${sampleMode?"This tab shows the eight example ships.":"This tab lists <strong>only ships in your imported fleet JSON</strong>."} New unowned ships are shown in the Profession Matrix, not this inventory. If a newly acquired ship is missing here, export and import a fresh HangarXPLOR JSON. Change <strong>primary role</strong> or <strong>crew-tier assignment</strong> directly below. Changes immediately affect the chart and are included in <strong>Export mapped JSON</strong>. To reuse them after reopening this HTML, import that mapped JSON. Optional module roles are possibilities, not confirmed installations. Editing a ship type updates matching copies.</div><div class="table-viewport"><table class="roster"><thead><tr><th style="width:20%">Ship / vehicle</th><th style="width:20%">Manufacturer</th><th style="width:25%">Primary profession</th><th style="width:17%">Crew tier</th><th>Other capabilities</th><th>LTI</th></tr></thead><tbody>${rows||'<tr><td colspan="6">No imported ships match this search. For unowned ships, check the Profession Matrix.</td></tr>'}</tbody></table></div></section>`;
 }
 function showEmpty(){el('content').innerHTML=`<section class="panel" style="text-align:center;padding:55px 20px"><h2 style="font-size:24px;margin:0 0 12px">Your fleet starts here</h2><p>Import a HangarXPLOR-style JSON file to create your profession map and gap analysis. No fleet is preloaded, and your file stays in this browser.</p><p>Don't have a file yet? <a href="#importGuide" id="openImportGuide">See how to export your hangar JSON</a>.</p><label class="btn primary filebutton" style="margin-top:12px">↑ Choose fleet JSON <input type="file" accept=".json,application/json" id="emptyImport"></label><p style="font-size:11px">Your fleet is never uploaded to a server. No accounts or trackers.</p></section>`;el('emptyImport').addEventListener('change',handleImport);el('openImportGuide').addEventListener('click',()=>{el('importGuide').open=true})}
-function render(){renderChecks();renderKpis();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab)); if(tab==='matrix')renderMatrix(); else if(tab==='coverage')renderCoverage(); else renderRoster()}
+function render(){renderWelcome();renderChecks();renderKpis();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab)); if(tab==='matrix')renderMatrix(); else if(tab==='coverage')renderCoverage(); else renderRoster()}
 function exportBlob(blob,name){const href=URL.createObjectURL(blob),a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1000)}
 function exportMapped(){const out={format:'Fleet Atlas annotated fleet 1.0',created:new Date().toISOString(),ships:ships.map(({_id,...s})=>s)};exportBlob(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),'fleet-atlas-mapped.json')}
 function csvField(v){return '"'+String(v??'').replaceAll('"','""')+'"'}
@@ -656,7 +766,7 @@ async function downloadFleetPng(){
  }catch(error){alert('Could not export PNG: '+error.message+'\nYou can still download the SVG version.');}
  finally{URL.revokeObjectURL(src);btn.disabled=false;}
 }
-function importFleet(json,filename){
+function importFleet(json,filename,isSample=false){
  const arr=Array.isArray(json)?json:Array.isArray(json?.ships)?json.ships:Array.isArray(json?.shiplist)?json.shiplist:null;
  if(!arr)throw Error('Expected a shiplist JSON array or an object with a ships array.');
  if(!arr.length)throw Error('The imported file contains no ships.');
@@ -678,15 +788,22 @@ function importFleet(json,filename){
    const officialName=[s.ship_name,s.officialName].find(v=>typeof v==='string'&&v.trim())?.slice(0,160)||name;
    return {_id:i,roleEdited:s.roleEdited===true,tierEdited:s.tierEdited===true,ship_code:shipCode,name,officialName,groupKey:shipCode||officialName,manufacturer:typeof s.manufacturer==='string'?s.manufacturer.slice(0,160):typeof s.manufacturer_name==='string'?s.manufacturer_name.slice(0,160):'Unknown manufacturer',lti:!!s.lti,role,tier,secondary,moduleRoles,note:canon?.note||''};
  });
+ if(sampleMode&&!isSample){
+  resetView();el('showUnowned').checked=savedView.unowned;savedView=null;
+ }
+ sampleMode=isSample;
  ships=next;importedFilename=filename;updateImportSource();
- render();alert(`Imported ${ships.length} assets (${new Set(ships.map(s=>s.ship_code||s.name)).size} ship types).${unrecognized?'\n'+unrecognized+' unfamiliar entries need classification.':''}`);
+ render();if(!isSample)alert(`Imported ${ships.length} assets (${new Set(ships.map(s=>s.ship_code||s.name)).size} ship types).${unrecognized?'\n'+unrecognized+' unfamiliar entries need classification.':''}`);
 }
 async function handleImport(ev){const file=ev.target.files?.[0];if(!file)return;try{if(file.size>15*1024*1024)throw Error('JSON must be under 15 MB');importFleet(JSON.parse(await file.text()),file.name)}catch(err){alert('Could not import JSON: '+err.message)}ev.target.value=''}
 const sel=el('laneFilter');for(const lane of lanes){const opt=document.createElement('option');opt.value=lane.id;opt.textContent=lane.label;sel.append(opt)}let review=document.createElement('option');review.value='REVIEW';review.textContent='Needs Review';sel.append(review);
 try{const saved=localStorage.getItem(SECONDARY_PREF_KEY);if(saved!==null)el('includeSecondary').checked=saved==='true'}catch(_){ }
 el('checkUpdates').addEventListener('click',()=>syncPublicCatalog(true));el('search').addEventListener('input',render);el('laneFilter').addEventListener('change',render);el('includeSecondary').addEventListener('change',()=>{try{localStorage.setItem(SECONDARY_PREF_KEY,String(el('includeSecondary').checked))}catch(_){ }render()});el('showUnowned').addEventListener('change',render);el('hideEmpty').addEventListener('change',render);document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;render()}));el('exportJson').addEventListener('click',exportMapped);el('exportCsv').addEventListener('click',exportCsv);el('shareMap').addEventListener('click',openFleetGraphic);el('shareZoom').addEventListener('click',()=>{const zoomed=el('shareImage').classList.toggle('full-size');el('shareZoom').textContent=zoomed?'Fit to window':'View 100% size';el('shareZoom').setAttribute('aria-pressed',String(zoomed))});el('sharePng').addEventListener('click',downloadFleetPng);el('shareSvg').addEventListener('click',downloadFleetSvg);el('shareClose').addEventListener('click',closeFleetGraphic);el('shareDialog').addEventListener('close',()=>{el('shareImage').removeAttribute('src');if(shareObjectUrl)URL.revokeObjectURL(shareObjectUrl);shareObjectUrl=null;shareGraphic=null});el('downloadSelf').addEventListener('click',()=>exportBlob(new Blob([DOWNLOAD_SOURCE],{type:'text/html;charset=utf-8'}),'fleet-atlas-offline.html'));
 el('importFile').addEventListener('change',handleImport);
-el('content').addEventListener('change',e=>{const tgt=e.target;if(!tgt.matches('select[data-edit]'))return;const id=Number(tgt.dataset.id),key=tgt.dataset.edit;const chosen=ships.find(s=>s._id===id);if(!chosen)return;for(const s of ships){if(s.groupKey===chosen.groupKey){s[key]=tgt.value;s[key+"Edited"]=true}}render()});
+el('content').addEventListener('change',e=>{const tgt=e.target;if(!tgt.matches('select[data-edit]'))return;const id=Number(tgt.dataset.id),key=tgt.dataset.edit;const chosen=ships.find(s=>s._id===id);if(!chosen)return;for(const s of ships){if(s.groupKey===chosen.groupKey){s[key]=tgt.value;s[key+"Edited"]=true}}updateImportSource();render()});
+const sampleIntro=el('sampleText').textContent;
+el('trySample').onclick=toggleSample;
+el('sampleGuide').onclick=()=>{el('importGuide').open=true};
 el('version').textContent=el('currentVersion').textContent;
 el('patchNotes').onclick=()=>el('history').showModal();
 render();syncPublicCatalog();
