@@ -9,6 +9,12 @@ The loss of StarShip42's ProfessionMap was immense. Having a high level overview
 
 We hope by starting this project it will encourage better profession mapping tools for players in the Star Citizen community.
 
+## Try the sample fleet
+
+Choose **Try a sample fleet** to explore eight example ships without a hangar export. Open **Coverage & gaps**, try **Fleet graphic**, or edit a role. **Exit sample** discards sample edits. Importing a valid file replaces the sample. A loaded personal fleet cannot be replaced by the sample.
+
+**Role suggestions** separates the current fleet from the full catalog, which includes those same models. A broad Exploration label alone does not flag a missing scouting capability. To [report a role](https://github.com/Smiffleblurf/sc-fleet-atlas/issues/new), include the exact variant, proposed role and source. GitHub issues are public. Keep your hangar file and account details private.
+
 ## Features
 
 - Import HangarXPLOR-style `shiplist.json` (JSON array) or an exported Fleet Atlas mapped JSON (`{ "ships": [...] }`).
